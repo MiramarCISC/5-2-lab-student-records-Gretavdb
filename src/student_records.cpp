@@ -4,10 +4,7 @@
 using namespace std;
 
 bool isValidStudentId(string id) {
-    // TODO:
-    // A valid ID should have at least 3 characters.
-    // A valid ID should start with an uppercase letter.
-    // Hint: You may compare characters directly, such as id[0] >= 'A'.
+
     if (id.length() < 3) {
         return false;
     }
@@ -18,7 +15,6 @@ bool isValidStudentId(string id) {
 }
 
 bool isValidScore(double score) {
-    // TODO: Return true when score is between 0 and 100, inclusive.
     return score >= 0 && score <= 100; 
 }
 
@@ -42,9 +38,7 @@ void printStudents(const Student students[], int size) {
 }
 
 double calculateAverageScore(const Student students[], int size) {
-    // TODO:
-    // If the array is null or size is invalid, return 0.0.
-    // Otherwise, return the average score.
+
     if (nullptr == students || size <= 0) {
         return 0;
     }
@@ -57,11 +51,9 @@ double calculateAverageScore(const Student students[], int size) {
 }
 
 double findHighestScore(const Student students[], int size) {
-    // TODO:
-    // If the array is null or size is invalid, return 0.0.
-    // Otherwise, return the highest score.
+ 
     if (students == nullptr || size <= 0) {
-        return 0;
+        return 0.0; //Jaime: changed the 0 to 0.0 to signal that the function returns a float value
     }
 
     double highest = students[0].score;
@@ -75,10 +67,7 @@ double findHighestScore(const Student students[], int size) {
 }
 
 int findStudentById(const Student students[], int size, string targetId) {
-    // TODO:
-    // Search by comparing students[i].id to targetId.
-    // Return the index of the matching student.
-    // Return -1 if no student is found.
+ 
     if (students == nullptr || size <= 0) {
         return -1;
     }
@@ -92,12 +81,7 @@ for (int i = 0; i < size; i++) {
 }
 
 char determineLetterGrade(double score) {
-    // TODO:
-    // Return 'A' for scores 90 or higher.
-    // Return 'B' for scores 80 or higher.
-    // Return 'C' for scores 70 or higher.
-    // Return 'D' for scores 60 or higher.
-    // Return 'F' otherwise.
+    
    if (score >= A_MINIMUM) {
     return 'A';
    }
@@ -112,3 +96,4 @@ char determineLetterGrade(double score) {
    }
     return 'F';
 }
+// Jaime: elimianted the "TODO" comments to identify what was already done
