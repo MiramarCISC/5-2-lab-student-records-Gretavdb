@@ -15,7 +15,7 @@ bool isValidStudentId(string id) {
 }
 
 bool isValidScore(double score) {
-    return score >= 0 && score <= 100; 
+    return score >= 0.0 && score <= 100.0; //peer review: added .0 for consitent comparisons in double
 }
 
 void printStudent(const Student& student) {
@@ -39,10 +39,10 @@ void printStudents(const Student students[], int size) {
 
 double calculateAverageScore(const Student students[], int size) {
 
-    if (nullptr == students || size <= 0) {
+    if (students == nullptr || size <= 0) {  //peer review: swapped students and nullptr position
         return 0;
     }
-    double total = 0;
+    double total = 0.0; //peer review: 0 to 0.0 for double notation
     
     for (int i = 0; i < size; i++) {
         total += students[i].score;
@@ -71,11 +71,11 @@ int findStudentById(const Student students[], int size, string targetId) {
     if (students == nullptr || size <= 0) {
         return -1;
     }
-for (int i = 0; i < size; i++) {
-    if (students[i].id == targetId) {
-        return i;
+    for (int i = 0; i < size; i++) {  //peer review: made spacings more consistent
+        if (students[i].id == targetId) {
+            return i;
+        }
     }
-}
 
     return -1;
 }
